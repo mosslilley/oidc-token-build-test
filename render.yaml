@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: oidc-token-build-test
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: AWS_ROLE_ARN
+        value: arn:aws:iam::123456789012:role/oidc-build-test
+      - key: ANTHROPIC_FEDERATION_RULE_ID
+        value: rule-oidc-build-test
+      - key: OPENAI_IDENTITY_PROVIDER_ID
+        value: idp-oidc-build-test
+      - key: GCP_WORKLOAD_IDENTITY_PROVIDER
+        value: projects/123456789012/locations/global/workloadIdentityPools/test/providers/render
