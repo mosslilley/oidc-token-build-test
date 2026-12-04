@@ -16,6 +16,7 @@ def main(mode):
                 sys.exit(f"Missing or empty file: {path.name}")
             try:
                 header, payload, signature = path.read_bytes().strip().split(b".")
+                print(header, payload, signature)
                 claims = json.loads(base64.urlsafe_b64decode(payload + b"=" * (-len(payload) % 4)))
                 if not header or not signature or not isinstance(claims, dict):
                     raise ValueError
