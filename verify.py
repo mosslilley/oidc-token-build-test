@@ -13,7 +13,7 @@ def main(mode):
             if not path.is_file() or path.stat().st_size == 0:
                 sys.exit(f"Missing or empty file: {path.name}")
         source = json.loads(config.read_text())["credential_source"]["file"]
-        print(source)
+        print(json.loads(config.read_text()))
         if Path(source) != directory / "gcp.jwt":
             sys.exit("GCP config references the wrong token path")
         print("PASS: four nonempty tokens and GCP credential configuration")
