@@ -10,7 +10,7 @@ config = directory / "gcp-credentials.json"
 def main(mode):
     if mode == "mounted":
         for path in tokens:
-            print(json.loads(path.read_text()))
+            print(json.loads(path))
             if not path.is_file() or path.stat().st_size == 0:
                 sys.exit(f"Missing or empty file: {path.name}")
         source = json.loads(config.read_text())["credential_source"]["file"]
