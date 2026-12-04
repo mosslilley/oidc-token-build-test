@@ -1,3 +1,5 @@
+import base64
+import binascii
 import json
 import sys
 from pathlib import Path
@@ -10,11 +12,17 @@ config = directory / "gcp-credentials.json"
 def main(mode):
     if mode == "mounted":
         for path in tokens:
-            print(json.loads(path))
             if not path.is_file() or path.stat().st_size == 0:
                 sys.exit(f"Missing or empty file: {path.name}")
+            try:
+                header, payload, signature = path.read_bytes().strip().split(b".")
+                claims = json.loads(base64.urlsafe_b64decode(payload + b"=" * (-len(payload) % 4)))
+                if not header or not signature or not isinstance(claims, dict):
+                    raise ValueError
+            except (ValueError, binascii.Error):
+                sys.exit(f"Invalid JWT format in {path.name}")
+            print(f"PASS: {path.name} mounted with a readable JWT payload")
         source = json.loads(config.read_text())["credential_source"]["file"]
-        print(json.loads(config.read_text()))
         if Path(source) != directory / "gcp.jwt":
             sys.exit("GCP config references the wrong token path")
         print("PASS: four nonempty tokens and GCP credential configuration")
